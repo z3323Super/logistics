@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>录入新包裹</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f2f5; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .form-card { width: 100%; max-width: 500px; border: none; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .form-header { background: linear-gradient(45deg, #0d6efd, #0dcaf0); color: white; border-radius: 15px 15px 0 0; padding: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">首页</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">包裹录入</li>
+                </ol>
+            </nav>
+
+            <div class="card form-card">
+                <div class="form-header text-center">
+                    <h4 class="mb-0"><i class="fas fa-box me-2"></i>录入新订单</h4>
+                    <p class="mb-0 small opacity-75">请填写完整的物流信息</p>
+                </div>
+
+                <div class="card-body p-4">
+                    <form action="#" th:action="@{/save}" th:object="${pkg}" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-bold">快递单号</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="fas fa-barcode"></i></span>
+                                <input type="text" th:field="*{trackingNumber}" class="form-control" required placeholder="例如：SF20240501">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted small fw-bold">寄件人</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fas fa-user-tie"></i></span>
+                                    <input type="text" th:field="*{senderName}" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted small fw-bold">收件人</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fas fa-user"></i></span>
+                                    <input type="text" th:field="*{receiverName}" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-muted small fw-bold">初始位置</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="fas fa-map-pin"></i></span>
+                                <input type="text" th:field="*{currentLocation}" class="form-control" placeholder="例如：北京朝阳揽投部">
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                                <i class="fas fa-save me-2"></i>保存并入库
+                            </button>
+                            <a href="/" class="btn btn-light text-muted">取消返回</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
